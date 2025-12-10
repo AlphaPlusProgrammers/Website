@@ -462,10 +462,10 @@ function RobotsPage() {
         }}>
           <h3 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '30px' }}>Technical Resources</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px' }}>
-            <ResourceButton icon={<Github size={24} />} text="Source Code" />
-            <ResourceButton icon={<Cpu size={24} />} text="CAD Models" />
-            <ResourceButton icon={<Youtube size={24} />} text="Match Videos" />
-            <ResourceButton icon={<Award size={24} />} text="Results Archive" />
+            <ResourceButton icon={<Github size={24} />} text="Source Code" href="https://github.com/2130-Programmers" />
+            <ResourceButton icon={<Cpu size={24} />} text="CAD Models"  href=""/>
+            <ResourceButton icon={<Youtube size={24} />} text="Match Videos" href="https://www.thebluealliance.com/team/2130"/>
+            <ResourceButton icon={<Award size={24} />} text="Results Archive" href="https://www.thebluealliance.com/team/2130" />
           </div>
         </div>
       </div>
@@ -830,39 +830,46 @@ function RobotCard({ year, name, description, achievements }) {
     </div>
   );
 }
+function ResourceButton({ icon, text, href }) {
+  const Component = href ? "a" : "button";
 
-function ResourceButton({ icon, text }) {
   return (
-    <button style={{
-      background: 'rgba(255, 255, 255, 0.2)',
-      backdropFilter: 'blur(10px)',
-      border: '2px solid rgba(255, 255, 255, 0.3)',
-      borderRadius: '12px',
-      padding: '20px',
-      color: 'white',
-      fontWeight: 'bold',
-      fontSize: '16px',
-      cursor: 'pointer',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: '10px',
-      transition: 'all 0.3s ease'
-    }}
-    onMouseEnter={(e) => {
-      e.target.style.background = 'white';
-      e.target.style.color = '#667eea';
-    }}
-    onMouseLeave={(e) => {
-      e.target.style.background = 'rgba(255, 255, 255, 0.2)';
-      e.target.style.color = 'white';
-    }}
+    <Component
+      href={href}
+      target={href ? "_blank" : undefined}
+      rel={href ? "noopener noreferrer" : undefined}
+      style={{
+        background: "rgba(255, 255, 255, 0.2)",
+        backdropFilter: "blur(10px)",
+        border: "2px solid rgba(255, 255, 255, 0.3)",
+        borderRadius: "12px",
+        padding: "20px",
+        color: "white",
+        fontWeight: "bold",
+        fontSize: "16px",
+        cursor: "pointer",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "10px",
+        transition: "all 0.3s ease",
+        textDecoration: "none" // so <a> doesn't get underlined
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = "white";
+        e.currentTarget.style.color = "#667eea";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background = "rgba(255, 255, 255, 0.2)";
+        e.currentTarget.style.color = "white";
+      }}
     >
       {icon}
       {text}
-    </button>
+    </Component>
   );
 }
+
 
 function ImpactCard({ icon, number, label, color }) {
   return (
